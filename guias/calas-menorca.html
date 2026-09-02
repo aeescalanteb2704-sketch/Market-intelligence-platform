@@ -1,0 +1,629 @@
+<title>Diez Calas de Menorca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap">
+<style>
+  :root {
+    --bg: #E9EEEF;
+    --surface: #FAFCFC;
+    --tint: #DFE9EA;
+    --ink: #0F272F;
+    --ink-soft: #4A6570;
+    --rule: #C4D3D6;
+    --sea: #0A7C89;
+    --sea-deep: #05505A;
+    --ochre: #A85B29;
+    --sand: #C2AE86;
+    --shadow: 0 1px 0 rgba(15,39,47,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0A181D;
+      --surface: #10242B;
+      --tint: #163038;
+      --ink: #E4EEEF;
+      --ink-soft: #94AEB5;
+      --rule: #234249;
+      --sea: #46C6D2;
+      --sea-deep: #8AE3E9;
+      --ochre: #E29056;
+      --sand: #7A6949;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0A181D;
+    --surface: #10242B;
+    --tint: #163038;
+    --ink: #E4EEEF;
+    --ink-soft: #94AEB5;
+    --rule: #234249;
+    --sea: #46C6D2;
+    --sea-deep: #8AE3E9;
+    --ochre: #E29056;
+    --sand: #7A6949;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  .mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0;
+    line-height: 1.08;
+    letter-spacing: -.015em;
+  }
+
+  /* ---------- header ---------- */
+  header { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: clamp(38px, 8vw, 62px); }
+  h1 .sea { color: var(--sea); }
+  header p.lede {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .datebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+  }
+  .datebar span { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .datebar b { color: var(--ink); font-weight: 500; }
+
+  /* ---------- wind decision ---------- */
+  .wind {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .wind > h2 {
+    font-size: 21px;
+    padding: 18px 20px 14px;
+    margin: 0;
+  }
+  .wind > p.sub { margin: -6px 0 0; padding: 0 20px 18px; color: var(--ink-soft); font-size: 16px; }
+  .wind-cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+  .wind-col { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .wind-col + .wind-col { border-left: 1px solid var(--rule); }
+  .wind-col h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-family: "IBM Plex Mono", monospace; font-weight: 500; }
+  .wind-col.north h3 { color: var(--sea); }
+  .wind-col.south h3 { color: var(--ochre); }
+  .wind-col ul { margin: 0; padding-left: 18px; }
+  .wind-col li { margin-bottom: 3px; }
+  .wind-col p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  @media (max-width: 620px) {
+    .wind-cols { grid-template-columns: 1fr; }
+    .wind-col + .wind-col { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+
+  /* ---------- checklist ---------- */
+  .checks { display: flex; flex-direction: column; gap: 0; }
+  .checks h2 { font-size: 24px; margin-bottom: 14px; }
+  .check {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 0 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+  }
+  .check:last-child { border-bottom: 1px solid var(--rule); }
+  .check .num { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sea); padding-top: 5px; letter-spacing: .05em; }
+  .check b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; }
+  .check p { margin: 2px 0 0; color: var(--ink-soft); font-size: 16px; }
+
+  /* ---------- ranked entries ---------- */
+  .section-head { display: flex; flex-direction: column; gap: 6px; }
+  .section-head h2 { font-size: 28px; }
+  .section-head p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+
+  .list { display: flex; flex-direction: column; gap: 0; }
+
+  .cala {
+    padding: 26px 0 30px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .cala:last-child { border-bottom: 1px solid var(--rule); }
+
+  .cala-top { display: grid; grid-template-columns: 52px 1fr; gap: 0 12px; align-items: baseline; }
+  .rank {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--sand);
+    font-variant-numeric: tabular-nums;
+  }
+  .cala h3 { font-size: clamp(24px, 5.2vw, 31px); }
+  .tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid currentColor;
+  }
+  .tag.sur { color: var(--sea); }
+  .tag.norte { color: var(--ochre); }
+  .tag.plain { color: var(--ink-soft); }
+
+  .facts {
+    background: var(--tint);
+    border-radius: 3px;
+    padding: 4px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14.5px;
+    align-items: baseline;
+  }
+  .facts .fact:nth-last-child(-n+2) { border-bottom: 0; }
+  @media (max-width: 620px) {
+    .facts { grid-template-columns: 1fr; }
+    .facts .fact:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    .facts .fact:last-child { border-bottom: 0; }
+  }
+  .fact dt {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .fact dd { margin: 0; }
+
+  .cala p { margin: 0; max-width: 66ch; }
+  .tip {
+    border-left: 2px solid var(--sea);
+    padding-left: 14px;
+    max-width: 64ch;
+  }
+  .tip .eyebrow { display: block; margin-bottom: 2px; color: var(--sea); }
+  .tip.warn { border-left-color: var(--ochre); }
+  .tip.warn .eyebrow { color: var(--ochre); }
+
+  /* ---------- itinerary ---------- */
+  .plan { display: flex; flex-direction: column; gap: 0; }
+  .day {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 0 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .day:last-child { border-bottom: 1px solid var(--rule); }
+  .day .when {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--sea);
+    padding-top: 4px;
+  }
+  .day b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; }
+  .day p { margin: 3px 0 0; color: var(--ink-soft); font-size: 16px; max-width: 60ch; }
+  @media (max-width: 520px) {
+    .day { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ---------- kit ---------- */
+  .kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px; }
+  .kit div { display: flex; flex-direction: column; gap: 4px; }
+  .kit h3 { font-size: 15px; font-family: "IBM Plex Mono", monospace; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--sea); }
+  .kit p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+  footer { border-top: 1px solid var(--rule); padding-top: 18px; color: var(--ink-soft); font-size: 14px; }
+  footer a { color: var(--sea-deep); }
+  footer ul { margin: 8px 0 0; padding-left: 18px; }
+  footer li { margin-bottom: 2px; }
+  a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Guía de campo · 2–5 de septiembre de 2026</p>
+    <h1>Diez calas de <span class="sea">Menorca</span></h1>
+    <p class="lede">Ordenadas por lo bonitas que son <em>y</em> por lo bien que se está en ellas: no vale una postal donde no puedas pasar el día. Con coche, sin límite de kilómetros ni de caminata, y con las restricciones de acceso que siguen vigentes hasta el 30 de septiembre.</p>
+    <div class="datebar">
+      <span>Agua <b>≈25–26 °C</b></span>
+      <span>Coche <b>sí</b></span>
+      <span>Caminata <b>0–60 min</b></span>
+      <span>Sur <b>7</b> · Norte <b>3</b></span>
+    </div>
+  </header>
+
+  <section class="wind">
+    <h2>Primero el viento, después la cala</h2>
+    <p class="sub">Es la única decisión que importa cada mañana. Menorca tiene dos costas opuestas: cuando una está imposible, la otra está en calma. Mira la dirección del viento antes de arrancar el coche y elige columna.</p>
+    <div class="wind-cols">
+      <div class="wind-col north">
+        <h3>Sopla tramuntana (N / NO)</h3>
+        <ul>
+          <li>Turqueta</li>
+          <li>Macarella y Macarelleta</li>
+          <li>Son Saura y Es Talaier</li>
+          <li>Trebalúger</li>
+          <li>Mitjana</li>
+        </ul>
+        <p>Todo el sur. El norte con tramuntana significa olas, agua removida y medusas empujadas contra la orilla: Pregonda y Cala Pilar dejan de tener sentido.</p>
+      </div>
+      <div class="wind-col south">
+        <h3>Mar plano o viento del S / SO</h3>
+        <ul>
+          <li>Cala Pregonda</li>
+          <li>Cala Pilar</li>
+          <li>Cavalleria y Binimel·là</li>
+        </ul>
+        <p>Es tu ventana para el norte, y hay que aprovecharla el mismo día: el norte en calma es el paisaje más raro y más bonito de la isla. Con viento del sur, el sur se llena de algas y oleaje corto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="checks">
+    <h2>Cuatro comprobaciones antes de salir</h2>
+    <div class="check">
+      <div class="num">01</div>
+      <div>
+        <b>Mira los parkings en tiempo real.</b>
+        <p>parkingmenorca.com publica el estado de los aparcamientos de las calas vírgenes del sur (Turqueta, Son Saura, La Vall, Macarella). En el propio Camí de Sant Joan de Missa hay paneles luminosos: si marcan completo, cierran el camino y te dan la vuelta.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="num">02</div>
+      <div>
+        <b>Reserva el bus de Macarella el día antes.</b>
+        <p>Hasta el 30 de septiembre no se puede llegar en coche ni en moto. El bus lanzadera de Autocares Torres sale de Ciutadella (bus.e-torres.net), ronda los 9,35 € ida y vuelta y en septiembre pasa cada ~20 minutos. Se agota: no vayas a la parada a comprar el billete.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="num">03</div>
+      <div>
+        <b>Llena la mochila como si no hubiera nada.</b>
+        <p>Y normalmente no lo hay. Dos litros de agua por persona, comida, zapatilla cerrada para los caminos de roca, gafas de bucear y crema. Solo Macarella, Cavalleria, Son Bou, Sant Tomàs, Galdana y Es Grau tienen chiringuito o baños de verdad.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="num">04</div>
+      <div>
+        <b>No pagues por aparcar donde es gratis.</b>
+        <p>La prensa local destapó el 2 de septiembre a dos falsos controladores cobrando 5 € en el parking gratuito de Cala Mitjana. Si nadie te da un tique oficial con tarifa impresa, no pagues.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">El podio</p>
+      <h2>Las siete</h2>
+      <p>Están ordenadas por belleza, con un peso importante en poder quedarte: sombra, tamaño de arena, agua nadable y algún sitio donde sentarte cuando el sol pega.</p>
+    </div>
+
+    <div class="list">
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">1</div>
+          <h3>Macarella y Macarelleta</h3>
+          <div class="tags"><span class="tag sur">Costa sur</span><span class="tag plain">Ciutadella</span><span class="tag plain">Sin coche hasta el 30 sept</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>0 min desde el bus · 40–45 min desde Cala Galdana o Turqueta</dd></div>
+          <div class="fact"><dt>Acceso</dt><dd>Bus lanzadera desde Ciutadella, a pie por el Camí de Cavalls o en barco desde Galdana</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Chiringuito y baños en Macarella; nada en Macarelleta</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Primer bus de la mañana, o a partir de las 16:00</dd></div>
+        </dl>
+        <p>Es la imagen que tienes en la cabeza cuando piensas en Menorca: un arco de pinos que cae sobre agua turquesa clarísima y una franja de arena blanca fina. Macarella es la grande, la que tiene sombra de verdad y un chiringuito donde comer; Macarelleta, cinco minutos por la escalera de roca de la derecha, es la pequeña y la más fotogénica, sin ningún servicio y con ambiente nudista.</p>
+        <div class="tip">
+          <span class="eyebrow">Tip</span>
+          Llega andando desde Cala en Turqueta (unos 40 minutos por el Camí de Cavalls) en vez de en bus: te ahorras la reserva, entras por el mirador de arriba con la cala entera a tus pies y dejas el coche en un parking que sí puedes usar.
+        </div>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">2</div>
+          <h3>Cala en Turqueta</h3>
+          <div class="tags"><span class="tag sur">Costa sur</span><span class="tag plain">Ciutadella</span><span class="tag plain">Coche + 15 min</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>10–15 min (900 m) por sendero de arena desde el parking</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>Gratuito y limitado; se llena a media mañana y entonces cierran el camino</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Ninguno · buena sombra de pino en los laterales</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Antes de las 9:30 o después de las 16:00</dd></div>
+        </dl>
+        <p>Si Macarelleta gana en postal, Turqueta gana en color: dos brazos de roca blanca cierran la cala y dejan dentro un azul casi irreal, con fondo de arena y poca profundidad. Es grande para lo que parece en las fotos y tiene pinos hasta casi la orilla, así que aguanta bien un día entero.</p>
+        <div class="tip">
+          <span class="eyebrow">Tip</span>
+          Es el mejor campamento base del sur virgen: hacia el este el Camí de Cavalls te lleva a Macarella, y hacia el oeste a Es Talaier y Son Saura. Aparcas una vez y haces dos o tres calas andando.
+        </div>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">3</div>
+          <h3>Cala Pregonda</h3>
+          <div class="tags"><span class="tag norte">Costa norte</span><span class="tag plain">Es Mercadal</span><span class="tag plain">Solo sin tramuntana</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>25–30 min desde Binimel·là, sin una sola sombra</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>El de Binimel·là, amplio; en temporada puede haber cobro</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Cero en Pregonda; chiringuito en Binimel·là al volver</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Mañana temprano y con mar plano</dd></div>
+        </dl>
+        <p>La cala más rara y más bonita del norte: arena dorada con vetas rojizas, islotes de roca erosionada plantados delante del agua y un color de piedra que no se parece a nada del sur. Está dentro de la Reserva Marina del Norte, así que además tiene el mejor snorkel accesible de la isla.</p>
+        <div class="tip">
+          <span class="eyebrow">Tip</span>
+          Gafas y tubo, sí o sí, y agua de sobra: el camino desde Binimel·là es pedregoso, cuesta arriba y sin sombra. Con tramuntana no vayas — se pone brava y es justo donde acaban las medusas.
+        </div>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">4</div>
+          <h3>Cala Trebalúger</h3>
+          <div class="tags"><span class="tag sur">Costa sur</span><span class="tag plain">Ferreries</span><span class="tag plain">Caminata larga</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>45–60 min desde el parking de Cala Mitjana, por el Camí de Cavalls</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>Cala Mitjana (Ferreries), gratuito</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Absolutamente ninguno</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Salir a primera hora; el tramo alto no tiene sombra</dd></div>
+        </dl>
+        <p>La mejor relación esfuerzo-recompensa de Menorca. Una playa de arena blanca grande y abierta, con un torrente que baja del barranco y desemboca en la propia arena, encajada entre paredes de roca y pinar. Al llegar andando y no haber carretera, se queda medio vacía incluso en plena temporada.</p>
+        <div class="tip">
+          <span class="eyebrow">Tip</span>
+          El sendero es irregular, con subidas y bajadas entre pinar y acantilado. Zapatilla cerrada, gorra y dos litros de agua por cabeza. Si te sobra energía, siguiendo hacia el este aparecen Cala Fustam y Cala Escorxada, aún más solitarias.
+        </div>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">5</div>
+          <h3>Arenal de Son Saura</h3>
+          <div class="tags"><span class="tag sur">Costa sur</span><span class="tag plain">Ciutadella</span><span class="tag plain">Arenal largo</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>2 min a Banyuls (150 m), 8–10 min a Bellavista (550 m)</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>Grande, al final de un camino que cruza finca privada; llena a media mañana</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Baños secos y poco más; sombra de pino y duna detrás</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Todo el día si llegas pronto</dd></div>
+        </dl>
+        <p>Aquí entra la arena de verdad: son dos playas seguidas —Banyuls mirando al oeste y Bellavista al este— que suman medio kilómetro de arena blanca con el agua entrando plana y transparente durante metros. Es la del sur virgen en la que mejor se pasa un día largo, porque hay espacio, sombra y sitio donde el agua nunca cubre.</p>
+        <div class="tip">
+          <span class="eyebrow">Tip</span>
+          A 10–15 minutos de Bellavista por el Camí de Cavalls está Es Talaier, una mini-cala casi circular rodeada de roca baja. Dos playas completamente distintas con un solo aparcamiento.
+        </div>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">6</div>
+          <h3>Cala Mitjana y Mitjaneta</h3>
+          <div class="tags"><span class="tag sur">Costa sur</span><span class="tag plain">Ferreries</span><span class="tag plain">Coche + 10 min</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>10 min de bajada, 15 de vuelta cuesta arriba</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>Gratuito, ampliado hace un par de temporadas</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Ninguno en la cala; Cala Galdana a 20 min andando tiene de todo</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Última hora de la tarde, cuando se vacía</dd></div>
+        </dl>
+        <p>Una cala ancha de arena clara cerrada por paredes de roca vertical, con Mitjaneta al lado —la versión en miniatura, a la que se llega en cinco minutos—. Es la más fácil de todas las bonitas: diez minutos de camino llano y ya estás dentro. Las repisas de roca de la izquierda son el sitio clásico para saltar al agua.</p>
+        <div class="tip warn">
+          <span class="eyebrow">Ojo</span>
+          El parking es gratuito. El 2 de septiembre la prensa de Menorca destapó a dos controladores cobrando 5 € a los turistas por aparcar aquí. Si te piden dinero sin tique oficial, es un timo.
+        </div>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">7</div>
+          <h3>Platja de Cavalleria</h3>
+          <div class="tags"><span class="tag norte">Costa norte</span><span class="tag plain">Es Mercadal</span><span class="tag plain">Coche + 5 min</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>5 min desde el parking, por una escalera de madera</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>Amplio, junto al camino del faro</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Chiringuito en temporada; es de las pocas del norte con algo</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Tarde y puesta de sol</dd></div>
+        </dl>
+        <p>El contraste total con el sur, y por eso está aquí: un arenal ancho y oscuro bajo acantilados rojos, con el faro de Cavalleria vigilando desde arriba y una sensación de costa abierta y salvaje que las calas de pino no dan. Con el mar en calma se baña perfectamente; con tramuntana sigue mereciendo la visita, pero para mirar.</p>
+        <div class="tip">
+          <span class="eyebrow">Tip</span>
+          Enlázala con Binimel·là (5 minutos en coche) y quédate al atardecer en el faro: es la mejor puesta de sol accesible del norte. En la bajada a la playa no te salgas del sendero ni de la escalera, están puestas para frenar la erosión de la duna.
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Comodines</p>
+      <h2>Tres más para completar los diez</h2>
+      <p>Una para el día que quieras caminar de verdad, una para el día de arenal con servicios y una para el día en que el viento no te deje elegir.</p>
+    </div>
+
+    <div class="list">
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">8</div>
+          <h3>Cala Pilar</h3>
+          <div class="tags"><span class="tag norte">Costa norte</span><span class="tag plain">Ciutadella</span><span class="tag plain">Caminata larga</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>40–45 min desde el parking del Camí del Pilar, por bosque y duna</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>Gratuito, al final de un camino de tierra</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Ninguno</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Solo con viento flojo o del sur</dd></div>
+        </dl>
+        <p>Arena rojiza, acantilado detrás y prácticamente nadie. El camino atraviesa un encinar sombreado que ya vale el viaje por sí solo y sale de golpe a la playa. Es la más virgen de esta lista, y también la que más castiga si te equivocas de día: con tramuntana no hay baño posible.</p>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">9</div>
+          <h3>Binigaus y Sant Tomàs</h3>
+          <div class="tags"><span class="tag sur">Costa sur</span><span class="tag plain">Es Migjorn Gran</span><span class="tag plain">Coche + 10 min</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>5–10 min desde Sant Tomàs por el Camí de Cavalls</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>En Sant Tomàs; Binigaus no tiene aparcamiento propio</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Todos en Sant Tomàs; ninguno en Binigaus (tramo nudista)</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>Cualquiera; el atardecer es precioso</dd></div>
+        </dl>
+        <p>La fórmula para el día en que quieras arena larga sin renunciar a comer bien: dejas el coche en Sant Tomàs, que tiene restaurantes, hamacas y duchas, y caminas diez minutos hasta un arenal dorado, abierto y sin nada construido. Detrás queda el barranco de Binigaus y la Cova des Coloms, la cueva más grande de la isla.</p>
+      </article>
+
+      <article class="cala">
+        <div class="cala-top">
+          <div class="rank">10</div>
+          <h3>Es Grau</h3>
+          <div class="tags"><span class="tag norte">Costa noreste</span><span class="tag plain">Maó</span><span class="tag plain">Coche + 2 min</span></div>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Caminata</dt><dd>Prácticamente nada: el parking está en la playa</dd></div>
+          <div class="fact"><dt>Parking</dt><dd>Dos zonas junto al pueblo</dd></div>
+          <div class="fact"><dt>Servicios</dt><dd>Socorrista, duchas, baños, restaurantes y alquiler de kayaks</dd></div>
+          <div class="fact"><dt>Ventana</dt><dd>El día que el viento arruine el resto de planes</dd></div>
+        </dl>
+        <p>Una concha de arena en el corazón del Parc Natural de s'Albufera des Grau, protegida del oleaje por la Illa d'en Colom, que tienes justo enfrente. El agua cubre por los tobillos los primeros veinte metros y está más caliente que en ningún otro sitio. Se puede cruzar en kayak o en barca a la isla, que tiene dos playas propias, y salir a caminar 25 minutos por el sendero de la albufera.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Del 2 al 5 de septiembre</p>
+      <h2>Cómo encajarlas en cuatro días</h2>
+      <p>El orden real lo manda el parte de viento, no el calendario: guarda el norte para el día más plano y rellena con el sur el resto.</p>
+    </div>
+    <div class="plan">
+      <div class="day">
+        <div class="when">Mié 2 · tarde</div>
+        <div>
+          <b>Cala Mitjana y Mitjaneta</b>
+          <p>Llegada suave. A partir de las 16:00 el parking se libera y la cala se vacía. Baño largo, saltos de roca y cena en Ciutadella.</p>
+        </div>
+      </div>
+      <div class="day">
+        <div class="when">Jue 3 · día</div>
+        <div>
+          <b>Turqueta → Macarelleta → Macarella</b>
+          <p>Coche a Turqueta antes de las 9:00 y el resto andando por el Camí de Cavalls. Comes en el chiringuito de Macarella y vuelves con la luz de la tarde. Es el mejor día del viaje.</p>
+        </div>
+      </div>
+      <div class="day">
+        <div class="when">Vie 4 · día</div>
+        <div>
+          <b>El día del norte, si el mar está plano</b>
+          <p>Binimel·là a las 9:00, caminata a Pregonda, snorkel toda la mañana, y por la tarde Cavalleria con puesta de sol en el faro. Si sopla tramuntana, cambia por Son Saura + Es Talaier y guarda el norte para el sábado.</p>
+        </div>
+      </div>
+      <div class="day">
+        <div class="when">Sáb 5 · mañana</div>
+        <div>
+          <b>Trebalúger</b>
+          <p>Salir del parking de Cala Mitjana a las 8:30, hora larga de camino y la playa casi para ti. Si vas corto de tiempo o de piernas, Es Grau es el plan tranquilo perfecto antes de volver.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head" style="margin-bottom:22px">
+      <p class="eyebrow">Notas sueltas que ahorran el día</p>
+      <h2>Lo que nadie te dice</h2>
+    </div>
+    <div class="kit">
+      <div>
+        <h3>Horario</h3>
+        <p>En las calas vírgenes del sur, o antes de las 9:30 o después de las 16:00. En septiembre el sol sigue alto hasta las 19:30 y la tarde es la mejor franja: agua a 25–26 °C y la mitad de gente.</p>
+      </div>
+      <div>
+        <h3>Coche</h3>
+        <p>Varios accesos son caminos de tierra estrechos que cruzan fincas privadas. Ve despacio, no aparques fuera de las zonas marcadas —multan— y no dejes nada visible dentro del coche en los parkings alejados.</p>
+      </div>
+      <div>
+        <h3>Calzado</h3>
+        <p>Las chanclas no sirven para Pregonda, Pilar ni Trebalúger. Zapatilla cerrada con algo de suela: el Camí de Cavalls es roca suelta y desnivel, y los esguinces son la lesión típica del turista.</p>
+      </div>
+      <div>
+        <h3>Medusas</h3>
+        <p>En Menorca aparecen cuando el viento empuja hacia la costa. Antes de conducir 45 minutos, mira los avisos recientes de la zona; con el viento de la columna correcta el problema casi desaparece.</p>
+      </div>
+      <div>
+        <h3>Sombra</h3>
+        <p>Solo Macarella, Turqueta, Son Saura y Mitjana tienen pinar de verdad hasta cerca de la arena. En el norte no hay ninguna: sombrilla o toldo si piensas quedarte.</p>
+      </div>
+      <div>
+        <h3>Barco</h3>
+        <p>Desde Cala Galdana salen traslados y excursiones que dejan en Macarella y bordean Trebalúger y Escorxada. Es la forma de ver las calas del sur desde el agua, que es como mejor se ven.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Los horarios, tarifas y restricciones de acceso cambian cada temporada y algún dato puede haberse movido: confirma el bus de Macarella en la web de Autocares Torres y el estado de los parkings el mismo día. Fuentes consultadas:</p>
+    <ul>
+      <li><a href="https://enriquealex.com/espana/menorca/como-ir-cala-macarella-menorca/">Cómo ir a Cala Macarella en 2026</a> y <a href="https://enriquealex.com/espana/menorca/como-ir-cala-turqueta-menorca/">Cala Turqueta</a>, Enrique Alex</li>
+      <li><a href="https://www.menorca.info/menorca/local/2026/09/02/2700163/engano-turistas-parking-gratuito-cala-mitjana-dos-controladores-les-cobraban-euros.html">El engaño del parking de Cala Mitjana</a> y <a href="https://www.menorca.info/menorca/local/2026/05/24/2635691/parkings-playas-virgenes-del-sur-ciutadella-llenos-media-manana-mayo.html">los parkings del sur, llenos a media mañana</a>, Menorca Info</li>
+      <li><a href="https://www.menorcadiferente.com/en/places-in-menorca-with-restricted-access-by-car-in-summer/">Lugares con acceso restringido en coche</a>, Menorca Diferente</li>
+      <li><a href="https://www.descobreixmenorca.com/en/beaches-of-menorca/cala-pilar-beach/">Cala Pilar</a> y <a href="https://www.descobreixmenorca.com/en/beaches-of-menorca/cavalleria-beach/">Cavalleria</a>, Descobreix Menorca</li>
+      <li><a href="https://parkingmenorca.com/es/">Estado en tiempo real de los parkings de las calas</a></li>
+      <li><a href="https://www.bus.e-torres.net/es/tickets/">Autocares Torres — bus a playas vírgenes</a></li>
+    </ul>
+  </footer>
+
+</div>
