@@ -164,14 +164,28 @@ kayaks. El plan del día que el viento arruine todo lo demás.
 
 ## Cómo encajarlas del 2 al 5 de septiembre
 
-El orden real lo manda el parte de viento, no el calendario.
+El orden real lo manda el parte de viento, no el calendario. Esto ya está ajustado al
+parte real del jueves 3 y el viernes 4.
 
 | Cuándo | Plan |
 | --- | --- |
 | Mié 2, tarde | **Cala Mitjana y Mitjaneta.** A partir de las 16:00 el parking se libera y la cala se vacía. Cena en Ciutadella. |
-| Jue 3, día | **Turqueta → Macarelleta → Macarella.** Coche a Turqueta antes de las 9:00, el resto andando. Comida en el chiringuito de Macarella. |
-| Vie 4, día | **El norte, si el mar está plano.** Binimel·là a las 9:00, Pregonda por la mañana, Cavalleria y faro al atardecer. Con tramuntana, cambia por Son Saura + Es Talaier. |
-| Sáb 5, mañana | **Trebalúger.** Salir del parking de Cala Mitjana a las 8:30. Alternativa tranquila: Es Grau. |
+| Jue 3, día | **Turqueta → Macarelleta → Macarella.** Tramuntana floja todo el día: el norte queda descartado y el sur, a sotavento, se pone liso. Turqueta a las 8:30, caminata hacia las 11:00, comida en el chiringuito. A las 18h el viento cae a 5 km/h. |
+| Vie 4, mañana | **Son Saura y Es Talaier.** Sigue entrando del NO con rachas de 21 km/h hasta el mediodía. Alternativa con caminata larga: Trebalúger saliendo de Cala Mitjana a las 8:30. |
+| Vie 4, tarde | **Pregonda y el faro de Cavalleria.** El viento rola a Oeste y colapsa. Salir de Binimel·là hacia las 16:00, snorkel de 16:30 a 18:30 con 0,2 m, atardecer en Cavalleria sobre las 20:15. |
+| Sáb 5, mañana | **Trebalúger** (si no lo hiciste el viernes). Salir del parking de Cala Mitjana a las 8:30. Alternativa tranquila: Es Grau. |
+
+### Parte confirmado del 3 y el 4
+
+| | Jue 3 | Vie 4 |
+| --- | --- | --- |
+| 03–09h | N/NE, 15–19 km/h, rachas 26–27 · ola 0,4–0,5 m | NO, 13–16 km/h, rachas 21–22 · ola 0,3–0,5 m |
+| 12–15h | N, 10–12 km/h · ola 0,3 m | NO→O, 13–14 km/h · ola 0,4 m |
+| 18h | N, 5 km/h · ola 0,2 m | O, 5 km/h · ola 0,2 m |
+| 21h | NE, 7 km/h · ola 0,2 m | SO, 4 km/h · ola 0,2 m |
+
+Periodos de 2,2–3,8 s los dos días: rizo de viento, sin mar de fondo. El jueves es día íntegro
+de costa sur; el viernes la ventana del norte no se abre hasta las 16:00.
 
 ## Lo que nadie te dice
 
